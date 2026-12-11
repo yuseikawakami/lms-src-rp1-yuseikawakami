@@ -32,6 +32,7 @@ public class AttendanceController {
 	private StudentAttendanceService studentAttendanceService;
 	@Autowired
 	private LoginUserDto loginUserDto;
+	// 川上 雄生 – Task.25
 	@Autowired
 	private LoginUserUtil loginUserUtil;
 
@@ -50,13 +51,14 @@ public class AttendanceController {
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 
+		// 川上 雄生 – Task.25
 		// 過去日の勤怠未入力チェック
 		boolean notEnterFlg = false;
 
 		if (loginUserUtil.isStudent()) {
 
 			// フォーマットパターンの設定
-			SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+			SimpleDateFormat sdf = new SimpleDateFormat(Constants.DEFAULT_DATE_FORMAT);
 
 			// 現在日付の取得
 			Date trainingDate = sdf.parse(sdf.format(new Date()));

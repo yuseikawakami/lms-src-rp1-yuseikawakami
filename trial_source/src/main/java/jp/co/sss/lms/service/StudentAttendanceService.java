@@ -334,6 +334,7 @@ public class StudentAttendanceService {
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
 
+	// 川上 雄生 – Task.25
 	/**
 	 * 過去日の勤怠未入力件数取得
 	 *
