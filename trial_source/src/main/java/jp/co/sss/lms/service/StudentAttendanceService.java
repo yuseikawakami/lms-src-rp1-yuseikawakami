@@ -334,4 +334,16 @@ public class StudentAttendanceService {
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
 
+	/**
+	 * 過去日の勤怠未入力件数取得
+	 *
+	 * @param trainingDate
+	 * @return 未入力件数
+	 */
+	public Integer notEnterCount(Date trainingDate) {
+		return tStudentAttendanceMapper.notEnterCount(
+				loginUserDto.getLmsUserId(),
+				Constants.DB_FLG_FALSE,
+				trainingDate);
+	}
 }
