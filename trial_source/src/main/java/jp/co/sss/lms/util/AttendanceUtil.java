@@ -147,4 +147,59 @@ public class AttendanceUtil {
 		return false;
 	}
 
+	// 川上 雄生 – Task.26
+	/**
+	 * 時間の選択肢を取得
+	 *
+	 * @return 時間マップ
+	 */
+	public LinkedHashMap<Integer, String> setHourMap() {
+		LinkedHashMap<Integer, String> map = new LinkedHashMap<>();
+		map.put(null, "");
+
+		for (int i = 0; i < 24; i++) {
+			map.put(i, String.format("%02d", i));
+		}
+
+		return map;
+	}
+
+	// 川上 雄生 – Task.26
+	/**
+	 * 分の選択肢を取得
+	 *
+	 * @return 分マップ
+	 */
+	public LinkedHashMap<Integer, String> setMinuteMap() {
+		LinkedHashMap<Integer, String> map = new LinkedHashMap<>();
+		map.put(null, "");
+
+		for (int i = 0; i < 60; i++) {
+			map.put(i, String.format("%02d", i));
+		}
+
+		return map;
+	}
+
+	// 川上 雄生 – Task.26
+	/**
+	 * 時刻から時間を取得
+	 *
+	 * @param time 時刻
+	 * @return 時間
+	 */
+	public Integer getHour(String time) {
+		return new TrainingTime(time).getHour();
+	}
+
+	// 川上 雄生 – Task.26
+	/**
+	 * 時刻から分を取得
+	 *
+	 * @param time 時刻
+	 * @return 分
+	 */
+	public Integer getMinute(String time) {
+		return new TrainingTime(time).getMinute();
+	}
 }
