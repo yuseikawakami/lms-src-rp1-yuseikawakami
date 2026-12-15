@@ -155,12 +155,30 @@ public class AttendanceController {
 	 * @throws ParseException
 	 */
 	@RequestMapping(path = "/update", params = "complete", method = RequestMethod.POST)
-	public String complete(AttendanceForm attendanceForm, Model model, BindingResult result)
+	public String complete(AttendanceForm attendanceForm, BindingResult result, Model model)
 			throws ParseException {
+
+		// 川上 雄生 – Task.27
+		// 勤怠情報の入力チェック
+		List<String> errors = studentAttendanceService.validateAttendance(attendanceForm);
+
+		// 入力エラーがある場合
+		if (!errors.isEmpty() || result.hasErrors()) {
+
+			// 選択肢の再設定
+			studentAttendanceService.resetAttendanceOptions(attendanceForm);
+
+			// エラーメッセージの設定
+			model.addAttribute("errors", errors);
+			model.addAttribute("attendanceForm", attendanceForm);
+
+			return "attendance/update";
+		}
 
 		// 更新
 		String message = studentAttendanceService.update(attendanceForm);
 		model.addAttribute("message", message);
+
 		// 一覧の再取得
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());

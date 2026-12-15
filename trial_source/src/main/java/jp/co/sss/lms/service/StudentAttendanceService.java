@@ -379,4 +379,100 @@ public class StudentAttendanceService {
 				Constants.DB_FLG_FALSE,
 				trainingDate);
 	}
+
+	// 川上 雄生 – Task.27
+	/**
+	 * 勤怠情報の入力チェック
+	 *
+	 * @param attendanceForm
+	 * @return エラーメッセージ一覧
+	 */
+	public List<String> validateAttendance(AttendanceForm attendanceForm) {
+
+		List<String> errors = new ArrayList<>();
+
+		int index = 0;
+
+		for (DailyAttendanceForm daily : attendanceForm.getAttendanceList()) {
+
+			Integer startHour = daily.getTrainingStartHour();
+			Integer startMinute = daily.getTrainingStartMinute();
+			Integer endHour = daily.getTrainingEndHour();
+			Integer endMinute = daily.getTrainingEndMinute();
+			Integer blankTime = daily.getBlankTime();
+
+			boolean hasStart = startHour != null && startMinute != null;
+			boolean hasEnd = endHour != null && endMinute != null;
+
+			// 備考の文字数チェック
+			if (daily.getNote() != null && daily.getNote().length() > 100) {
+				errors.add(messageUtil.getMessage(
+						Constants.VALID_KEY_MAXLENGTH,
+						new String[] { "備考", "100" }));
+			}
+
+			// 出勤時間の入力チェック
+			if ((startHour == null) != (startMinute == null)) {
+				errors.add(messageUtil.getMessage(
+						Constants.INPUT_INVALID,
+						new String[] { "出勤時間" }));
+			}
+
+			// 退勤時間の入力チェック
+			if ((endHour == null) != (endMinute == null)) {
+				errors.add(messageUtil.getMessage(
+						Constants.INPUT_INVALID,
+						new String[] { "退勤時間" }));
+			}
+
+			// 出勤未入力・退勤入力チェック
+			if (!hasStart && hasEnd) {
+				errors.add(messageUtil.getMessage(
+						Constants.VALID_KEY_ATTENDANCE_PUNCHINEMPTY));
+			}
+
+			// 出退勤時間の前後関係チェック
+			if (hasStart && hasEnd) {
+
+				int startTime = startHour * 60 + startMinute;
+				int endTime = endHour * 60 + endMinute;
+
+				if (startTime > endTime) {
+					errors.add(messageUtil.getMessage(
+							Constants.VALID_KEY_ATTENDANCE_TRAININGTIMERANGE,
+							new String[] { String.valueOf(index) }));
+				}
+
+				// 中抜け時間の超過チェック
+				if (blankTime != null && blankTime > endTime - startTime) {
+					errors.add(messageUtil.getMessage(
+							Constants.VALID_KEY_ATTENDANCE_BLANKTIMEERROR));
+				}
+			}
+
+			// 出退勤未入力・中抜け時間入力チェック
+			if (!hasStart && !hasEnd && blankTime != null) {
+				errors.add(messageUtil.getMessage(
+						Constants.INPUT_INVALID,
+						new String[] { "出勤時間", "退勤時間" }));
+			}
+
+			index++;
+		}
+
+		return errors;
+	}
+
+	// 川上 雄生 – Task.27
+	/**
+	 * 入力エラー時の選択肢再設定
+	 *
+	 * @param attendanceForm
+	 */
+	public void resetAttendanceOptions(AttendanceForm attendanceForm) {
+
+		attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+		attendanceForm.setHours(attendanceUtil.setHourMap());
+		attendanceForm.setMinutes(attendanceUtil.setMinuteMap());
+	}
 }
