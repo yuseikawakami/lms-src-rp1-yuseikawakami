@@ -25,108 +25,116 @@
 	<div class="row">
 		<div class="bs-component col-sm-12">
 			<form th:action="@{/attendance/update}" method="post">
-				<table class="table table-hover dataTable no-footer">
-					<thead>
-						<tr>
-							<th class="w140">日付</th>
-							<th class="w300">コース内容</th>
-							<!-- 川上 雄生 – Task.26 -->
-							<th class="w140">出勤</th>
-							<th class="w140">退勤</th>
-							<!-- 川上 – Task.28 -->
-							<th></th>
-							<th class="w140">中抜け時間</th>
-							<th class="w70">ステータス</th>
-							<th class="w240">備考</th>
-						</tr>
-					</thead>
-					<tbody>
-						<th:block th:each="dailyAttendanceForm, stat : *{attendanceForm.attendanceList}">
+				<!-- 川上 雄生 – Task.29 -->
+				<div id="attendanceScroll" style="overflow-y: auto;">
+					<table class="table table-hover dataTable no-footer">
+						<thead>
 							<tr>
-								<th:block>
-									<input type="hidden" th:name="|attendanceList[${stat.index}].isToday|"
-										th:value="${dailyAttendanceForm.isToday}" />
-									<input type="hidden" th:name="|attendanceList[${stat.index}].studentAttendanceId|"
-										th:value="${dailyAttendanceForm.studentAttendanceId}" />
-									<input type="hidden" th:name="|attendanceList[${stat.index}].trainingDate|"
-										th:value="${dailyAttendanceForm.trainingDate}" />
-									<input type="hidden" th:name="|attendanceList[${stat.index}].dispTrainingDate|"
-										th:value="${dailyAttendanceForm.dispTrainingDate}" />
-									<input type="hidden" th:name="|attendanceList[${stat.index}].sectionName|"
-										th:value="${dailyAttendanceForm.sectionName}" />
-									<input type="hidden" th:name="|attendanceList[${stat.index}].statusDispName|"
-										th:value="${dailyAttendanceForm.statusDispName}" />
-								</th:block>
-								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
-								<td class="w300">[[${dailyAttendanceForm.sectionName}]]</td>
+								<th class="w140">日付</th>
+								<th class="w300">コース内容</th>
 								<!-- 川上 雄生 – Task.26 -->
-								<!-- 出勤時刻 -->
-								<td class="w140">
-									<div style="display: flex; align-items: center;">
-										<select th:name="|attendanceList[${stat.index}].trainingStartHour|"
-											class="form-control" style="width: 65px; min-width: 65px; padding: 6px;">
-											<option th:each="hour : ${attendanceForm.hours}" th:value="${hour.key}"
-												th:selected="${hour.key == dailyAttendanceForm.trainingStartHour}">
-												[[${hour.value}]]
-											</option>
-										</select>
-										<span>：</span>
-										<select th:name="|attendanceList[${stat.index}].trainingStartMinute|"
-											class="form-control" style="width: 65px; min-width: 65px; padding: 6px;">
-											<option th:each="minute : ${attendanceForm.minutes}"
-												th:value="${minute.key}"
-												th:selected="${minute.key == dailyAttendanceForm.trainingStartMinute}">
-												[[${minute.value}]]
-											</option>
-										</select>
-									</div>
-								</td>
-								<!-- 川上 雄生 – Task.26 -->
-								<!-- 退勤時刻 -->
-								<td class="w140">
-									<div style="display: flex; align-items: center;">
-										<select th:name="|attendanceList[${stat.index}].trainingEndHour|"
-											class="form-control" style="width: 65px; min-width: 65px; padding: 6px;">
-											<option th:each="hour : ${attendanceForm.hours}" th:value="${hour.key}"
-												th:selected="${hour.key == dailyAttendanceForm.trainingEndHour}">
-												[[${hour.value}]]
-											</option>
-										</select>
-										<span>：</span>
-										<select th:name="|attendanceList[${stat.index}].trainingEndMinute|"
-											class="form-control" style="width: 65px; min-width: 65px; padding: 6px;">
-											<option th:each="minute : ${attendanceForm.minutes}"
-												th:value="${minute.key}"
-												th:selected="${minute.key == dailyAttendanceForm.trainingEndMinute}">
-												[[${minute.value}]]
-											</option>
-										</select>
-									</div>
-								</td>
+								<th class="w140">出勤</th>
+								<th class="w140">退勤</th>
 								<!-- 川上 – Task.28 -->
-								<td>
-									<button type="button" class="btn btn-success default-button"
-										onclick="setDefaultTime(this)">定時</button>
-								</td>
-								<td class="w140">
-									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control"
-										style="width: 120px; min-width: 120px; padding: 6px;">
-										<option th:each="blankTime : ${attendanceForm.blankTimes}"
-											th:value="${blankTime.key}" th:inlne="text" class="form-control"
-											th:selected="${blankTime.key == dailyAttendanceForm.blankTime}">
-											[[${blankTime.value}]]
-										</option>
-									</select>
-								</td>
-								<td class="w70">[[${dailyAttendanceForm.statusDispName}]]</td>
-								<td class="w240">
-									<input type="text" th:name="|attendanceList[${stat.index}].note|"
-										th:value="${dailyAttendanceForm.note}" class="form-control"></input>
-								</td>
+								<th></th>
+								<th class="w140">中抜け時間</th>
+								<th class="w70">ステータス</th>
+								<th class="w240">備考</th>
 							</tr>
-						</th:block>
-					</tbody>
-				</table>
+						</thead>
+						<tbody>
+							<th:block th:each="dailyAttendanceForm, stat : *{attendanceForm.attendanceList}">
+								<tr>
+									<th:block>
+										<input type="hidden" th:name="|attendanceList[${stat.index}].isToday|"
+											th:value="${dailyAttendanceForm.isToday}" />
+										<input type="hidden"
+											th:name="|attendanceList[${stat.index}].studentAttendanceId|"
+											th:value="${dailyAttendanceForm.studentAttendanceId}" />
+										<input type="hidden" th:name="|attendanceList[${stat.index}].trainingDate|"
+											th:value="${dailyAttendanceForm.trainingDate}" />
+										<input type="hidden" th:name="|attendanceList[${stat.index}].dispTrainingDate|"
+											th:value="${dailyAttendanceForm.dispTrainingDate}" />
+										<input type="hidden" th:name="|attendanceList[${stat.index}].sectionName|"
+											th:value="${dailyAttendanceForm.sectionName}" />
+										<input type="hidden" th:name="|attendanceList[${stat.index}].statusDispName|"
+											th:value="${dailyAttendanceForm.statusDispName}" />
+									</th:block>
+									<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
+									<td class="w300">[[${dailyAttendanceForm.sectionName}]]</td>
+									<!-- 川上 雄生 – Task.26 -->
+									<!-- 出勤時刻 -->
+									<td class="w140">
+										<div style="display: flex; align-items: center;">
+											<select th:name="|attendanceList[${stat.index}].trainingStartHour|"
+												class="form-control"
+												style="width: 65px; min-width: 65px; padding: 6px;">
+												<option th:each="hour : ${attendanceForm.hours}" th:value="${hour.key}"
+													th:selected="${hour.key == dailyAttendanceForm.trainingStartHour}">
+													[[${hour.value}]]
+												</option>
+											</select>
+											<span>：</span>
+											<select th:name="|attendanceList[${stat.index}].trainingStartMinute|"
+												class="form-control"
+												style="width: 65px; min-width: 65px; padding: 6px;">
+												<option th:each="minute : ${attendanceForm.minutes}"
+													th:value="${minute.key}"
+													th:selected="${minute.key == dailyAttendanceForm.trainingStartMinute}">
+													[[${minute.value}]]
+												</option>
+											</select>
+										</div>
+									</td>
+									<!-- 川上 雄生 – Task.26 -->
+									<!-- 退勤時刻 -->
+									<td class="w140">
+										<div style="display: flex; align-items: center;">
+											<select th:name="|attendanceList[${stat.index}].trainingEndHour|"
+												class="form-control"
+												style="width: 65px; min-width: 65px; padding: 6px;">
+												<option th:each="hour : ${attendanceForm.hours}" th:value="${hour.key}"
+													th:selected="${hour.key == dailyAttendanceForm.trainingEndHour}">
+													[[${hour.value}]]
+												</option>
+											</select>
+											<span>：</span>
+											<select th:name="|attendanceList[${stat.index}].trainingEndMinute|"
+												class="form-control"
+												style="width: 65px; min-width: 65px; padding: 6px;">
+												<option th:each="minute : ${attendanceForm.minutes}"
+													th:value="${minute.key}"
+													th:selected="${minute.key == dailyAttendanceForm.trainingEndMinute}">
+													[[${minute.value}]]
+												</option>
+											</select>
+										</div>
+									</td>
+									<!-- 川上 – Task.28 -->
+									<td>
+										<button type="button" class="btn btn-success default-button"
+											onclick="setDefaultTime(this)">定時</button>
+									</td>
+									<td class="w140">
+										<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control"
+											style="width: 120px; min-width: 120px; padding: 6px;">
+											<option th:each="blankTime : ${attendanceForm.blankTimes}"
+												th:value="${blankTime.key}" th:inlne="text" class="form-control"
+												th:selected="${blankTime.key == dailyAttendanceForm.blankTime}">
+												[[${blankTime.value}]]
+											</option>
+										</select>
+									</td>
+									<td class="w70">[[${dailyAttendanceForm.statusDispName}]]</td>
+									<td class="w240">
+										<input type="text" th:name="|attendanceList[${stat.index}].note|"
+											th:value="${dailyAttendanceForm.note}" class="form-control"></input>
+									</td>
+								</tr>
+							</th:block>
+						</tbody>
+					</table>
+				</div>
 				<div class="form-group">
 					<th:block th:if="${session.loginUserDto.role == '0001'}">
 						<a th:href="@{/attendance/detail}" class="btn btn-default">戻る</a>
@@ -146,12 +154,33 @@
 	<script>
 		function setDefaultTime(button) {
 			const row = button.closest('tr');
-
 			row.querySelector('select[name$=".trainingStartHour"]').value = '9';
 			row.querySelector('select[name$=".trainingStartMinute"]').value = '0';
 			row.querySelector('select[name$=".trainingEndHour"]').value = '18';
 			row.querySelector('select[name$=".trainingEndMinute"]').value = '0';
 		}
+
+		// 川上 雄生 – Task.29
+		function setAttendanceScrollHeight() {
+			const scrollArea = document.getElementById('attendanceScroll');
+			const header = scrollArea.querySelector('thead');
+			const rows = scrollArea.querySelectorAll('tbody tr');
+
+			if (rows.length > 10) {
+				let height = header.getBoundingClientRect().height;
+
+				for (let i = 0; i < 10; i++) {
+					height += rows[i].getBoundingClientRect().height;
+				}
+
+				scrollArea.style.maxHeight = Math.ceil(height) + 'px';
+			} else {
+				scrollArea.style.maxHeight = '';
+			}
+		}
+
+		window.addEventListener('load', setAttendanceScrollHeight);
+		window.addEventListener('resize', setAttendanceScrollHeight);
 	</script>
 </body>
 
