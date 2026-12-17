@@ -16,7 +16,7 @@
 			<h2><small>途中退校日：${dispLeaveDate}</small></h2>
 		</th:block>
 	</th:block>
-
+	<!-- 川上 雄生 – Task.27 -->
 	<div th:if="${errors != null and !errors.isEmpty()}" class="alert alert-danger">
 		<ul style="padding-left: 20px;">
 			<li th:each="error : ${errors}" th:text="${error}"></li>
@@ -30,10 +30,10 @@
 						<tr>
 							<th class="w140">日付</th>
 							<th class="w300">コース内容</th>
-
+							<!-- 川上 雄生 – Task.26 -->
 							<th class="w140">出勤</th>
 							<th class="w140">退勤</th>
-
+							<!-- 川上 – Task.28 -->
 							<th></th>
 							<th class="w140">中抜け時間</th>
 							<th class="w70">ステータス</th>
@@ -59,7 +59,7 @@
 								</th:block>
 								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
 								<td class="w300">[[${dailyAttendanceForm.sectionName}]]</td>
-
+								<!-- 川上 雄生 – Task.26 -->
 								<!-- 出勤時刻 -->
 								<td class="w140">
 									<div style="display: flex; align-items: center;">
@@ -81,7 +81,7 @@
 										</select>
 									</div>
 								</td>
-
+								<!-- 川上 雄生 – Task.26 -->
 								<!-- 退勤時刻 -->
 								<td class="w140">
 									<div style="display: flex; align-items: center;">
@@ -103,7 +103,7 @@
 										</select>
 									</div>
 								</td>
-
+								<!-- 川上 – Task.28 -->
 								<td>
 									<button type="button" class="btn btn-success default-button"
 										onclick="setDefaultTime(this)">定時</button>
@@ -134,7 +134,7 @@
 					<th:block th:if="${session.loginUserDto.role != '0001'}">
 						<input type="submit" value="戻る" name="indexCompany" class="btn btn-default" />
 					</th:block>
-
+					<!-- 川上 雄生 – Task.27 -->
 					<input type="submit" value="更新" name="complete" class="btn btn-info"
 						onclick="return confirm('更新します。よろしいですか？');" />
 				</div>
@@ -142,7 +142,7 @@
 		</div>
 	</div>
 
-
+	<!-- 川上 – Task.28 -->
 	<script>
 		function setDefaultTime(button) {
 			const row = button.closest('tr');

@@ -21,7 +21,7 @@ public class DailyAttendanceForm {
 	/** 退勤時間 */
 	private String trainingEndTime;
 
-
+	// 川上 雄生 – Task.26
 	/** 出勤時間（時） */
 	private Integer trainingStartHour;
 	/** 出勤時間（分） */

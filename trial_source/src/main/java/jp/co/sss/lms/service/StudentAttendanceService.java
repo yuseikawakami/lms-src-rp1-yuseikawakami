@@ -220,7 +220,7 @@ public class StudentAttendanceService {
 		attendanceForm.setLeaveFlg(loginUserDto.getLeaveFlg());
 		attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
 
-
+		// 川上 雄生 – Task.26
 		attendanceForm.setHours(attendanceUtil.setHourMap());
 		attendanceForm.setMinutes(attendanceUtil.setMinuteMap());
 
@@ -243,7 +243,7 @@ public class StudentAttendanceService {
 					.setTrainingStartTime(attendanceManagementDto.getTrainingStartTime());
 			dailyAttendanceForm.setTrainingEndTime(attendanceManagementDto.getTrainingEndTime());
 
-
+			// 川上 雄生 – Task.26
 			dailyAttendanceForm.setTrainingStartHour(
 					attendanceUtil.getHour(attendanceManagementDto.getTrainingStartTime()));
 			dailyAttendanceForm.setTrainingStartMinute(
@@ -292,7 +292,7 @@ public class StudentAttendanceService {
 		Date date = new Date();
 		for (DailyAttendanceForm dailyAttendanceForm : attendanceForm.getAttendanceList()) {
 
-
+			// 川上 雄生 – Task.26
 			// 出勤時刻の結合
 			if (dailyAttendanceForm.getTrainingStartHour() != null
 					&& dailyAttendanceForm.getTrainingStartMinute() != null) {
@@ -366,7 +366,7 @@ public class StudentAttendanceService {
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
 
-
+	// 川上 雄生 – Task.25
 	/**
 	 * 過去日の勤怠未入力件数取得
 	 *
@@ -380,7 +380,7 @@ public class StudentAttendanceService {
 				trainingDate);
 	}
 
-
+	// 川上 雄生 – Task.27
 	/**
 	 * 勤怠情報の入力チェック
 	 *
@@ -463,7 +463,7 @@ public class StudentAttendanceService {
 		return errors;
 	}
 
-
+	// 川上 雄生 – Task.27
 	/**
 	 * 入力エラー時の選択肢再設定
 	 *

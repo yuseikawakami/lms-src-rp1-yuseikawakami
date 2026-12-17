@@ -32,7 +32,7 @@ public class AttendanceController {
 	private StudentAttendanceService studentAttendanceService;
 	@Autowired
 	private LoginUserDto loginUserDto;
-
+	// 川上 雄生 – Task.25
 	@Autowired
 	private LoginUserUtil loginUserUtil;
 
@@ -51,7 +51,7 @@ public class AttendanceController {
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 
-
+		// 川上 雄生 – Task.25
 		// 過去日の勤怠未入力チェック
 		boolean notEnterFlg = false;
 
@@ -158,7 +158,7 @@ public class AttendanceController {
 	public String complete(AttendanceForm attendanceForm, BindingResult result, Model model)
 			throws ParseException {
 
-
+		// 川上 雄生 – Task.27
 		// 勤怠情報の入力チェック
 		List<String> errors = studentAttendanceService.validateAttendance(attendanceForm);
 

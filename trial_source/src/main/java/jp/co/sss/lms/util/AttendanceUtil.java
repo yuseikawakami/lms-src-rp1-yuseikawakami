@@ -147,7 +147,7 @@ public class AttendanceUtil {
 		return false;
 	}
 
-
+	// 川上 雄生 – Task.26
 	/**
 	 * 時間の選択肢を取得
 	 *
@@ -164,7 +164,7 @@ public class AttendanceUtil {
 		return map;
 	}
 
-
+	// 川上 雄生 – Task.26
 	/**
 	 * 分の選択肢を取得
 	 *
@@ -181,7 +181,7 @@ public class AttendanceUtil {
 		return map;
 	}
 
-
+	// 川上 雄生 – Task.26
 	/**
 	 * 時刻から時間を取得
 	 *
@@ -192,7 +192,7 @@ public class AttendanceUtil {
 		return new TrainingTime(time).getHour();
 	}
 
-
+	// 川上 雄生 – Task.26
 	/**
 	 * 時刻から分を取得
 	 *
