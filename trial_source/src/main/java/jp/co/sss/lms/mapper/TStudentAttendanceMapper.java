@@ -65,10 +65,9 @@ public interface TStudentAttendanceMapper {
 	 */
 	Boolean update(TStudentAttendance tStudentAttendance);
 
-	// 川上 雄生 – Task.25
 	/**
 	 * 勤怠情報（受講生入力）未入力件数取得
-	 *
+	 * @author 川上 雄生 – Task.25
 	 * @param lmsUserId
 	 * @param deleteFlg
 	 * @param trainingDate

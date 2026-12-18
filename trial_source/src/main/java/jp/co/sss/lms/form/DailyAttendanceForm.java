@@ -23,13 +23,13 @@ public class DailyAttendanceForm {
 
 	// 川上 雄生 – Task.26
 	/** 出勤時間（時） */
-	private Integer trainingStartHour;
+	private Integer trainingStartTimeHour;
 	/** 出勤時間（分） */
-	private Integer trainingStartMinute;
+	private Integer trainingStartTimeMinute;
 	/** 退勤時間（時） */
-	private Integer trainingEndHour;
+	private Integer trainingEndTimeHour;
 	/** 退勤時間（分） */
-	private Integer trainingEndMinute;
+	private Integer trainingEndTimeMinute;
 
 	/** 中抜け時間 */
 	private Integer blankTime;

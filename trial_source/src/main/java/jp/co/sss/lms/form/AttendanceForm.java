@@ -32,9 +32,9 @@ public class AttendanceForm {
 
 	// 川上 雄生 – Task.26
 	/** 時間(プルダウン) */
-	private LinkedHashMap<Integer, String> hours;
+	private LinkedHashMap<Integer, String> hourMap;
 	/** 分(プルダウン) */
-	private LinkedHashMap<Integer, String> minutes;
+	private LinkedHashMap<Integer, String> minuteMap;
 
 	/** 日次の勤怠フォームリスト */
 	private List<DailyAttendanceForm> attendanceList;

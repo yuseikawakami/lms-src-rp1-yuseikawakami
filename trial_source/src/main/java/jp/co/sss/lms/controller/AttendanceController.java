@@ -1,8 +1,6 @@
 package jp.co.sss.lms.controller;
 
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +14,7 @@ import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
 import jp.co.sss.lms.form.AttendanceForm;
 import jp.co.sss.lms.service.StudentAttendanceService;
+import jp.co.sss.lms.util.AttendanceUtil;
 import jp.co.sss.lms.util.Constants;
 import jp.co.sss.lms.util.LoginUserUtil;
 
@@ -32,9 +31,14 @@ public class AttendanceController {
 	private StudentAttendanceService studentAttendanceService;
 	@Autowired
 	private LoginUserDto loginUserDto;
+
 	// 川上 雄生 – Task.25
 	@Autowired
 	private LoginUserUtil loginUserUtil;
+
+	// 川上 雄生 – Task.27
+	@Autowired
+	private AttendanceUtil attendanceUtil;
 
 	/**
 	 * 勤怠管理画面 初期表示
@@ -56,18 +60,7 @@ public class AttendanceController {
 		boolean notEnterFlg = false;
 
 		if (loginUserUtil.isStudent()) {
-
-			// フォーマットパターンの設定
-			SimpleDateFormat sdf = new SimpleDateFormat(Constants.DEFAULT_DATE_FORMAT);
-
-			// 現在日付の取得
-			Date trainingDate = sdf.parse(sdf.format(new Date()));
-
-			// 過去日の未入力件数取得
-			Integer notEnterCount = studentAttendanceService.notEnterCount(trainingDate);
-
-			// 未入力件数の判定
-			notEnterFlg = notEnterCount > 0;
+			notEnterFlg = studentAttendanceService.notEnterCheck();
 		}
 
 		model.addAttribute("notEnterFlg", notEnterFlg);
@@ -158,19 +151,21 @@ public class AttendanceController {
 	public String complete(AttendanceForm attendanceForm, BindingResult result, Model model)
 			throws ParseException {
 
+		// 川上 雄生 – Task.26
+		// 出退勤時間をhh:mm形式に変換
+		studentAttendanceService.formatConversion(attendanceForm);
+
 		// 川上 雄生 – Task.27
 		// 勤怠情報の入力チェック
-		List<String> errors = studentAttendanceService.validateAttendance(attendanceForm);
+		studentAttendanceService.updateInputCheck(attendanceForm, result);
 
 		// 入力エラーがある場合
-		if (!errors.isEmpty() || result.hasErrors()) {
+		if (result.hasErrors()) {
 
 			// 選択肢の再設定
-			studentAttendanceService.resetAttendanceOptions(attendanceForm);
-
-			// エラーメッセージの設定
-			model.addAttribute("errors", errors);
-			model.addAttribute("attendanceForm", attendanceForm);
+			attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+			attendanceForm.setHourMap(attendanceUtil.getHourMap());
+			attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
 
 			return "attendance/update";
 		}
